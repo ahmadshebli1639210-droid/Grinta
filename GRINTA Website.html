@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRINTA | Match Organizer & Stats</title>
+    <!-- Tailwind CSS for modern, fast styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0b0b0b;
+        }
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.6), 0 0 20px rgba(239, 68, 68, 0.4);
+        }
+        .neon-border {
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="border-b border-zinc-800 bg-black/50 backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
+        <div class="text-3xl font-black tracking-wider text-white">
+            G<span class="text-red-600">R</span>INTA
+        </div>
+        <nav class="space-x-6 text-sm font-semibold tracking-wide uppercase">
+            <a href="#register" class="hover:text-red-500 transition">Join Match</a>
+            <a href="#leaderboard" class="hover:text-red-500 transition">Leaderboard</a>
+            <a href="#admin" class="text-zinc-500 hover:text-red-500 transition border border-zinc-800 px-3 py-1 rounded-md">Organizer Portal</a>
+        </nav>
+    </header>
+
+    <!-- HERO & REGISTRATION SECTION -->
+    <main class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-12 items-center flex-grow">
+        
+        <!-- Left Side: Concept Hook -->
+        <div class="space-y-6">
+            <span class="bg-red-600/10 text-red-500 border border-red-600/30 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                Next Match Open
+            </span>
+            <h1 class="text-5xl md:text-6xl font-black tracking-tight leading-tight">
+                LEAVE IT ALL ON <br><span class="text-red-500 neon-glow">THE PITCH.</span>
+            </h1>
+            <p class="text-zinc-400 text-lg max-w-md">
+                Secure your spot for the upcoming match. Play hard, track your stats, and climb the official GRINTA leaderboard.
+            </p>
+            <div class="border-l-4 border-red-600 pl-4 py-2 bg-zinc-900/40 rounded-r-lg max-w-sm">
+                <p class="text-xs text-zinc-500 uppercase font-bold tracking-wider">Next Match Details</p>
+                <p class="font-bold text-sm">Friday Night Lights — 8:00 PM</p>
+            </div>
+        </div>
+
+        <!-- Right Side: Fast Registration Form -->
+        <div id="register" class="bg-zinc-900/80 border border-zinc-800 p-8 rounded-2xl neon-border space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold">Lock In Your Spot</h2>
+                <p class="text-zinc-400 text-sm">Submit your info to join the squad this week.</p>
+            </div>
+            
+            <form id="registrationForm" class="space-y-4" onsubmit="handleRegistration(event)">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-bold text-zinc-400 mb-2">Full Name</label>
+                    <input type="text" id="playerName" required placeholder="e.g., Cristiano Ronaldo" 
+                        class="w-full bg-black border border-zinc-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500 transition">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-bold text-zinc-400 mb-2">WhatsApp / Phone Number</label>
+                    <input type="tel" id="playerPhone" required placeholder="e.g., +1 234 567 890" 
+                        class="w-full bg-black border border-zinc-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500 transition">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-bold text-zinc-400 mb-2">Preferred Position</label>
+                    <select id="playerPosition" class="w-full bg-black border border-zinc-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500 transition">
+                        <option value="Attacker">Attacker (FW)</option>
+                        <option value="Midfielder">Midfielder (MF)</option>
+                        <option value="Defender">Defender (DF)</option>
+                        <option value="Goalkeeper">Goalkeeper (GK)</option>
+                    </select>
+                </div>
+                <button type="submit" 
+                    class="w-full bg-red-600 hover:bg-red-700 text-white font-bold uppercase tracking-wider py-4 rounded-lg transition duration-200 shadow-lg shadow-red-600/20">
+                    Submit Registration
+                </button>
+            </form>
+            <p id="regSuccess" class="text-green-500 text-sm text-center font-semibold hidden">✓ You're on the list! See you on the pitch.</p>
+        </div>
+    </main>
+
+    <!-- STATS & LEADERBOARD SECTION -->
+    <section id="leaderboard" class="bg-zinc-950 border-t border-zinc-900 py-16 px-4">
+        <div class="max-w-4xl mx-auto space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-black uppercase tracking-tight">The <span class="text-red-500">Leaderboard</span></h2>
+                <p class="text-zinc-500 text-sm">Every goal and assist, verified by the organizer.</p>
+            </div>
+
+            <!-- Table -->
+            <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-zinc-800 bg-zinc-900/80 text-zinc-400 text-xs uppercase tracking-wider font-bold">
+                            <th class="py-4 px-6">Rank</th>
+                            <th class="py-4 px-6">Player</th>
+                            <th class="py-4 px-6 text-center">Goals</th>
+                            <th class="py-4 px-6 text-center">Assists</th>
+                            <th class="py-4 px-6 text-center text-red-400">Total Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                        <!-- Default mock data that updates live -->
+                        <tr class="border-b border-zinc-800/50 hover:bg-zinc-800/20 transition">
+                            <td class="py-4 px-6 font-bold text-zinc-500">#1</td>
+                            <td class="py-4 px-6 font-semibold">Zaid Al-Saeed</td>
+                            <td class="py-4 px-6 text-center font-bold">12</td>
+                            <td class="py-4 px-6 text-center font-bold">8</td>
+                            <td class="py-4 px-6 text-center font-black text-red-500">20</td>
+                        </tr>
+                        <tr class="border-b border-zinc-800/50 hover:bg-zinc-800/20 transition">
+                            <td class="py-4 px-6 font-bold text-zinc-500">#2</td>
+                            <td class="py-4 px-6 font-semibold">Omar R.</td>
+                            <td class="py-4 px-6 text-center font-bold">9</td>
+                            <td class="py-4 px-6 text-center font-bold">4</td>
+                            <td class="py-4 px-6 text-center font-black text-red-500">13</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMIN / ORGANIZER HIDDEN HUB (Option 1) -->
+    <section id="admin" class="bg-black border-t border-zinc-900 py-12 px-4">
+        <div class="max-w-md mx-auto bg-zinc-900 p-6 rounded-xl border border-dashed border-zinc-800 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-md font-bold uppercase tracking-wider text-zinc-400">🛡️ Organizer Controls</h3>
+                <span class="text-[10px] bg-zinc-800 px-2 py-0.5 rounded text-zinc-500">Admin Only</span>
+            </div>
+            <p class="text-xs text-zinc-500">Use this secure panel right after a match to add stats instantly onto the dashboard above.</p>
+            
+            <form id="adminForm" class="space-y-3" onsubmit="handleAdminSubmit(event)">
+                <input type="text" id="statName" placeholder="Player Name" required
+                    class="w-full bg-zinc-950 border border-zinc-800 rounded-md px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="number" id="statGoals" placeholder="Goals Scored" min="0" required
+                        class="w-full bg-zinc-950 border border-zinc-800 rounded-md px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+                    <input type="number" id="statAssists" placeholder="Assists Given" min="0" required
+                        class="w-full bg-zinc-950 border border-zinc-800 rounded-md px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+                </div>
+                <button type="submit" class="w-full bg-zinc-800 hover:bg-red-600 hover:text-white text-zinc-300 font-bold text-xs uppercase tracking-widest py-2.5 rounded transition">
+                    Update Board Live
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-center py-6 text-xs text-zinc-600 border-t border-zinc-950">
+        &copy; 2026 GRINTA Football Hub. Built for peak performance.
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // Array to store player data locally in the browser memory
+        let playersData = [
+            { name: "Zaid Al-Saeed", goals: 12, assists: 8 },
+            { name: "Omar R.", goals: 9, assists: 4 }
+        ];
+
+        // Handle Player Registration Form Submission
+        function handleRegistration(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('playerName').value;
+            const phone = document.getElementById('playerPhone').value;
+            const position = document.getElementById('playerPosition').value;
+
+            // Log details in console (In a real app, this goes to your server database)
+            console.log("New Player Registered:", { name, phone, position });
+
+            // Show success message and reset form
+            document.getElementById('regSuccess').classList.remove('hidden');
+            document.getElementById('registrationForm').reset();
+            
+            setTimeout(() => {
+                document.getElementById('regSuccess').classList.add('hidden');
+            }, 4000);
+        }
+
+        // Handle Organizer Stats Form Submission (Option 1)
+        function handleAdminSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('statName').value;
+            const goals = parseInt(document.getElementById('statGoals').value);
+            const assists = parseInt(document.getElementById('statAssists').value);
+
+            // Check if player already exists to update them, or create a new entry
+            const existingPlayer = playersData.find(p => p.name.toLowerCase() === name.toLowerCase());
+            if (existingPlayer) {
+                existingPlayer.goals += goals;
+                existingPlayer.assists += assists;
+            } else {
+                playersData.push({ name, goals, assists });
+            }
+
+            // Reset Admin Form
+            document.getElementById('adminForm').reset();
+
+            // Refresh the updated leaderboard
+            renderLeaderboard();
+        }
+
+        // Render data dynamically onto the HTML table
+        function renderLeaderboard() {
+            const tbody = document.getElementById('leaderboardBody');
+            
+            // Sort players by total score points (Goals + Assists) descending
+            playersData.sort((a, b) => (b.goals + b.assists) - (a.goals + a.assists));
+
+            // Clear old HTML rows
+            tbody.innerHTML = "";
+
+            // Build new sorted HTML rows
+            playersData.forEach((player, index) => {
+                const totalPoints = player.goals + player.assists;
+                const row = `
+                    <tr class="border-b border-zinc-800/50 hover:bg-zinc-800/20 transition">
+                        <td class="py-4 px-6 font-bold text-zinc-500">#${index + 1}</td>
+                        <td class="py-4 px-6 font-semibold">${player.name}</td>
+                        <td class="py-4 px-6 text-center font-bold">${player.goals}</td>
+                        <td class="py-4 px-6 text-center font-bold">${player.assists}</td>
+                        <td class="py-4 px-6 text-center font-black text-red-500">${totalPoints}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+    </script>
+</body>
+</html>
